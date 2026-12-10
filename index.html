@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在庫確認・発注フォーム</title>
+    <style>
+        body { font-family: "Helvetica Neue", Arial, sans-serif; padding: 15px; background-color: #f0f2f5; color: #1c1e21; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { font-size: 1.3rem; text-align: center; color: #00b900; margin-bottom: 20px; border-bottom: 2px solid #00b900; padding-bottom: 10px; }
+        h2 { font-size: 1rem; background: #f8f9fa; padding: 10px; border-left: 5px solid #00b900; margin-top: 25px; margin-bottom: 10px; color: #4b4f56; }
+        
+        /* 名前入力欄のスタイル */
+        .name-input-area { margin-bottom: 20px; padding: 15px; background: #eef9ee; border-radius: 8px; }
+        .name-label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 0.9rem; }
+        #checker-name { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 1rem; }
+
+        .item-row { display: flex; align-items: flex-start; padding: 12px 5px; border-bottom: 1px solid #f0f2f5; cursor: pointer; transition: background 0.2s; }
+        .item-row:hover { background: #f9f9f9; }
+        
+        input[type="checkbox"] { width: 22px; height: 22px; margin-right: 15px; cursor: pointer; flex-shrink: 0; margin-top: 2px; }
+        
+        .item-info { flex-grow: 1; display: flex; flex-direction: column; }
+        .item-name { font-weight: 600; font-size: 1rem; }
+        .item-note { font-size: 0.85rem; color: #8d949e; margin-top: 2px; }
+        
+        .detail-input-container { display: none; margin-top: 8px; margin-left: 37px; padding-bottom: 10px; }
+        .detail-input { width: 85%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.9rem; }
+
+        .btn-area { position: sticky; bottom: 0; background: white; padding: 15px 0; margin-top: 30px; border-top: 1px solid #ddd; z-index: 100; }
+        button { width: 100%; padding: 16px; background-color: #06C755; color: white; border: none; border-radius: 30px; font-size: 1.1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button:active { transform: translateY(2px); background-color: #05b34c; }
+        
+        .footer-note { font-size: 0.8rem; color: #666; margin-top: 15px; line-height: 1.4; padding: 10px; background: #fff9e6; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📦 在庫確認・発注作成</h1>
+
+    <div class="name-input-area">
+        <label class="name-label" for="checker-name">確認者名</label>
+        <input type="text" id="checker-name" placeholder="お名前を入力してください">
+    </div>
+
+    <h2>受付（後）</h2>
+    <label class="item-row"><input type="checkbox" value="ワイパーシート"><div class="item-info"><span class="item-name">ワイパーシート</span><span class="item-note">4個以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="クロス予備"><div class="item-info"><span class="item-name">クロス予備</span><span class="item-note">3枚以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="スポンジ"><div class="item-info"><span class="item-name">スポンジ</span><span class="item-note">20個以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="液体チョーク"><div class="item-info"><span class="item-name">液体チョーク</span><span class="item-note">5本以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ミネラルウォーター"><div class="item-info"><span class="item-name">ミネラルウォーター</span><span class="item-note">10本以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="靴下(キッズ)"><div class="item-info"><span class="item-name">靴下(キッズ)</span><span class="item-note">3足以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="靴下(白、黒)"><div class="item-info"><span class="item-name">靴下(白、黒)</span><span class="item-note">10足以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="テーピング(細)"><div class="item-info"><span class="item-name">テーピング(細)</span><span class="item-note">10個以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="テーピング(太)"><div class="item-info"><span class="item-name">テーピング(太)</span><span class="item-note">10個以下の場合</span></div></label>
+
+    <h2>受付（横）</h2>
+    <label class="item-row"><input type="checkbox" value="テプラ"><div class="item-info"><span class="item-name">テプラ</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ラミネート(A4)"><div class="item-info"><span class="item-name">ラミネート(A4)</span><span class="item-note">1/4以下の量になったら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ラミネート(会員証)"><div class="item-info"><span class="item-name">ラミネート(会員証)</span><span class="item-note">残り20枚以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="絆創膏 M"><div class="item-info"><span class="item-name">絆創膏 M</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="絆創膏 L"><div class="item-info"><span class="item-name">絆創膏 L</span><span class="item-note">残り1個開封したら</span></div></label>
+
+    <h2>受付（下）</h2>
+    <label class="item-row">
+        <input type="checkbox" value="インク" id="check-ink" onchange="toggleDetailInput('check-ink', 'ink-detail-container')">
+        <div class="item-info">
+            <span class="item-name">インク</span>
+            <span class="item-note">残り1個開封したら</span>
+        </div>
+    </label>
+    <div id="ink-detail-container" class="detail-input-container">
+        <input type="text" id="ink-detail" class="detail-input" placeholder="例）BLACK、COLOR">
+    </div>
+
+    <label class="item-row"><input type="checkbox" value="コピー用紙"><div class="item-info"><span class="item-name">コピー用紙</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="感熱紙(レシート)"><div class="item-info"><span class="item-name">感熱紙(レシート)</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="セロハンテープ"><div class="item-info"><span class="item-name">セロハンテープ</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ホチキス"><div class="item-info"><span class="item-name">ホチキス</span><span class="item-note">残り1個開封したら</span></div></label>
+    
+    <label class="item-row">
+        <input type="checkbox" value="カラーテープ" id="check-color-tape" onchange="toggleDetailInput('check-color-tape', 'color-detail-container')">
+        <div class="item-info">
+            <span class="item-name">カラーテープ</span>
+            <span class="item-note">残り1個開封したら</span>
+        </div>
+    </label>
+    <div id="color-detail-container" class="detail-input-container">
+        <input type="text" id="color-detail" class="detail-input" placeholder="例）赤、黄色">
+    </div>
+
+    <label class="item-row"><input type="checkbox" value="ビニール手袋"><div class="item-info"><span class="item-name">ビニール手袋</span><span class="item-note">1/4以下の量になったら</span></div></label>
+
+    <h2>受付（上・シューズ棚）</h2>
+    <label class="item-row"><input type="checkbox" value="マスキングテープ"><div class="item-info"><span class="item-name">マスキングテープ</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ウタマロ"><div class="item-info"><span class="item-name">ウタマロ</span><span class="item-note">1/10以下の量になったら</span></div></label>
+
+    <h2>屋内倉庫</h2>
+    <label class="item-row"><input type="checkbox" value="アルコール消毒液"><div class="item-info"><span class="item-name">アルコール消毒液</span><span class="item-note">1/10以下の量になったら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ラクナ消臭剤"><div class="item-info"><span class="item-name">ラクナ消臭剤</span><span class="item-note">1/10以下の量になったら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="アルコール消毒シート"><div class="item-info"><span class="item-name">アルコール消毒シート</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ティッシュペーパー"><div class="item-info"><span class="item-name">ティッシュペーパー</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ハイター"><div class="item-info"><span class="item-name">ハイター</span><span class="item-note">1/4以下の量になったら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="サニタリー袋"><div class="item-info"><span class="item-name">サニタリー袋</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="消臭剤(透明)"><div class="item-info"><span class="item-name">消臭剤(透明)</span><span class="item-note">残り1個開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="エアコンフィルター"><div class="item-info"><span class="item-name">エアコンフィルター</span><span class="item-note">残り10枚以下になったら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ハンドソープ"><div class="item-info"><span class="item-name">ハンドソープ</span><span class="item-note">1/10以下の量になったら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="レンタルチョーク"><div class="item-info"><span class="item-name">レンタルチョーク</span><span class="item-note">1/10以下の量になったら</span></div></label>
+
+    <h2>スタッフルーム</h2>
+    <label class="item-row"><input type="checkbox" value="ペーパータオル"><div class="item-info"><span class="item-name">ペーパータオル</span><span class="item-note">20個以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="トイレットペーパー"><div class="item-info"><span class="item-name">トイレットペーパー</span><span class="item-note">残り1袋開封したら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="トイレクリーナー"><div class="item-info"><span class="item-name">トイレクリーナー</span><span class="item-note">4袋以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ウェットシート"><div class="item-info"><span class="item-name">ウェットシート</span><span class="item-note">3個以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ゴミ袋(透明ビニール)"><div class="item-info"><span class="item-name">ゴミ袋(透明ビニール)</span><span class="item-note">1箱以下の場合</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ゴミ袋(可燃/小澤商事)"><div class="item-info"><span class="item-name">ゴミ袋(可燃/小澤商事)</span><span class="item-note">残り5枚以下になったら (小澤商事にTEL)</span></div></label>
+    <label class="item-row"><input type="checkbox" value="ゴミ袋(不燃/小澤商事)"><div class="item-info"><span class="item-name">ゴミ袋(不燃/小澤商事)</span><span class="item-note">残り5枚以下になったら (小澤商事にTEL)</span></div></label>
+    <label class="item-row"><input type="checkbox" value="トイレマジックリン"><div class="item-info"><span class="item-name">トイレマジックリン</span><span class="item-note">1/10以下の量になったら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="パイプユニッシュ"><div class="item-info"><span class="item-name">パイプユニッシュ</span><span class="item-note">無くなったら</span></div></label>
+    <label class="item-row"><input type="checkbox" value="サンポール"><div class="item-info"><span class="item-name">サンポール</span><span class="item-note">1/10以下の量になったら</span></div></label>
+
+    <div class="footer-note">
+        ※小澤商事のゴミ袋は30枚単位で発注お願いします。<br>
+        ※レンタルチョーク発注時は物販チョークと一緒に。
+    </div>
+
+    <div class="btn-area">
+        <button onclick="sendLine()">LINE用にコピー & 起動</button>
+    </div>
+</div>
+
+<script>
+    function toggleDetailInput(checkId, containerId) {
+        const checkBox = document.getElementById(checkId);
+        const container = document.getElementById(containerId);
+        container.style.display = checkBox.checked ? 'block' : 'none';
+        if (!checkBox.checked) {
+            const input = container.querySelector('input');
+            if (input) input.value = '';
+        }
+    }
+
+    function sendLine() {
+        const checkerName = document.getElementById('checker-name').value;
+        if (!checkerName) {
+            alert("確認者名を入力してください。");
+            return;
+        }
+
+        const checks = document.querySelectorAll('input[type="checkbox"]:checked');
+        if (checks.length === 0) {
+            alert("発注する項目を選んでください。");
+            return;
+        }
+
+        // 今日の日付を取得 (YYYY年M月D日)
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+
+        let items = "";
+        checks.forEach(c => {
+            let itemName = c.value;
+            if (c.id === 'check-ink') {
+                const inkDetail = document.getElementById('ink-detail').value;
+                if (inkDetail) itemName += `（${inkDetail}）`;
+            }
+            if (c.id === 'check-color-tape') {
+                const colorDetail = document.getElementById('color-detail').value;
+                if (colorDetail) itemName += `（${colorDetail}）`;
+            }
+            items += `・${itemName}\n`; 
+        });
+
+        // 出力テキストの生成
+        const text = `${dateStr} 在庫確認 （${checkerName}）\n\n${items}\n発注お願いします。`;
+
+        navigator.clipboard.writeText(text).then(() => {
+            alert("文章をコピーしました！");
+            window.location.href = "https://line.me/R/msg/text/?" + encodeURIComponent(text);
+        }).catch(err => {
+            alert("コピーに失敗しました。手動でコピーしてください。");
+        });
+    }
+</script>
+
+</body>
+</html>
